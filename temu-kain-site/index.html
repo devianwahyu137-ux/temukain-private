@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Temu Kain — Dari kain menjadi cerita. | Wonosari, Gunungkidul</title>
+    <meta
+      name="description"
+      content="Temu Kain — Galeri batik, lurik, dan layanan jahit custom personal maupun seragam keluarga di Wonosari, Gunungkidul. Pilih kainnya, kami jahitkan."
+    />
+    <meta name="theme-color" content="#293E35" />
+
+    <!-- Open Graph / Social Preview -->
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="id_ID" />
+    <meta property="og:title" content="Temu Kain — Dari kain menjadi cerita." />
+    <meta
+      property="og:description"
+      content="Pilih kainnya, kami jahitkan. Galeri batik, lurik, dan jahit custom keluarga di Wonosari, Gunungkidul."
+    />
+    <meta property="og:image" content="./assets/og-preview.svg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Temu Kain — Dari kain menjadi cerita." />
+    <meta
+      name="twitter:description"
+      content="Pilih kainnya, kami jahitkan. Galeri batik, lurik, dan jahit custom di Wonosari, Gunungkidul."
+    />
+
+    <link rel="icon" href="./assets/logo.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="page-shell">
+      <!-- Brand Header -->
+      <header class="hero-card">
+        <img
+          src="./assets/logo.svg"
+          alt="Logo Temu Kain"
+          width="84"
+          height="84"
+          class="brand-logo"
+        />
+        <span class="brand-eyebrow">Batik • Lurik • Jahit Custom</span>
+        <h1 class="brand-title" id="brand-name">Temu Kain</h1>
+        <p class="brand-tagline" id="brand-tagline">Dari kain menjadi cerita.</p>
+        <div class="sales-pill" id="sales-tagline">Pilih kainnya, kami jahitkan.</div>
+        <p class="brand-location" id="brand-location">Wonosari, Gunungkidul, D.I. Yogyakarta</p>
+      </header>
+
+      <!-- Primary Contact & Links -->
+      <section class="stack" aria-label="Tautan utama">
+        <div id="primary-contact-slot"></div>
+        <div id="secondary-links-slot" class="stack" style="margin-top: 0"></div>
+      </section>
+
+      <!-- Upcoming CFD Event -->
+      <section id="cfd-section" class="stack hidden" aria-label="Jadwal Car Free Day">
+        <p class="section-label">Agenda Terdekat</p>
+        <article class="card card-cfd">
+          <span class="badge-gold">Kunjungi Stand Kami</span>
+          <h2 class="card-title" id="cfd-title"></h2>
+          <p class="card-meta" id="cfd-datetime"></p>
+          <p class="card-body" id="cfd-location"></p>
+          <p class="card-body" id="cfd-highlight"></p>
+        </article>
+      </section>
+
+      <!-- Categories & V3 Prices -->
+      <section class="stack" aria-label="Kategori dan Harga">
+        <p class="section-label">Kategori &amp; Harga</p>
+        <article class="card">
+          <div id="categories-slot" class="cat-list"></div>
+          <p class="card-body" style="margin-top: 0.75rem; font-size: 0.8rem;">
+            Catatan: Daftar di atas adalah kategori harga produk (bukan stok live). Konsultasi gratis; biaya jahit ditentukan saat konsultasi.
+          </p>
+        </article>
+      </section>
+
+      <!-- Tailoring Services -->
+      <section class="stack" aria-label="Layanan Jahit">
+        <p class="section-label">Layanan Kami</p>
+        <div id="services-slot" class="stack" style="margin-top: 0"></div>
+      </section>
+
+      <!-- Workshop Location -->
+      <section class="stack" aria-label="Lokasi Workshop">
+        <p class="section-label">Workshop</p>
+        <article class="card">
+          <h2 class="card-title">Workshop Temu Kain</h2>
+          <p class="card-body" id="workshop-address">Wonosari, Gunungkidul, D.I. Yogyakarta</p>
+          <div id="maps-slot" style="margin-top: 0.85rem"></div>
+        </article>
+      </section>
+
+      <!-- Social Media -->
+      <section id="social-section" class="stack hidden" aria-label="Media Sosial">
+        <p class="section-label" style="text-align: center">Ikuti Cerita Kami</p>
+        <div id="social-slot" class="social-row"></div>
+      </section>
+
+      <footer class="footer">
+        <div><strong id="footer-brand">Temu Kain</strong> • <span id="footer-location">Wonosari, Gunungkidul</span></div>
+        <div style="margin-top: 0.25rem">Dari kain menjadi cerita.</div>
+      </footer>
+    </main>
+
+    <script src="./config.js"></script>
+    <script src="./app.js"></script>
+  </body>
+</html>

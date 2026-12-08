@@ -1,0 +1,8 @@
+import assert from 'node:assert/strict';import {prices,candidate,quoteCart,previewMigration} from './pricing-v3.mjs';
+const groups=[['BR',13,75000],['BP',16,80000],['BX',10,95000],['LG',19,75000],['H',6,60000],['K',3,55000],['BM',3,45000],['BE',3,40000]];
+const inventory=groups.flatMap(([group,n,hpp])=>Array.from({length:n},(_,i)=>({sku:`${group}-${i+1}`,group,hpp,price:prices[group],status:'Ready',bundleEligible:['BR','BP'].includes(group)})));
+const all=quoteCart(inventory);assert.equal(inventory.length,73);assert.equal(all.hpp,5410000);assert.equal(all.total,7880000);assert.equal(all.gross,2470000);
+const a=inventory[0],b=inventory[13],premium=inventory[29];assert.equal(candidate(a),true);assert.equal(candidate(premium),false);
+let q=quoteCart([a,b],{pairs:[[a.sku,b.sku]]});assert.deepEqual([q.total,q.hpp,q.gross,q.discount],[230000,155000,75000,10000]);
+assert.throws(()=>quoteCart([a,premium],{pairs:[[a.sku,premium.sku]]}));assert.throws(()=>quoteCart([a,{...b,bundleEligible:false}],{pairs:[[a.sku,b.sku]]}));assert.throws(()=>quoteCart([a,b],{pairs:[[a.sku,b.sku],[a.sku,b.sku]]}));assert.throws(()=>quoteCart([a,b],{pairs:[[a.sku,b.sku]],issueVoucher:true}));assert.throws(()=>quoteCart([a],{manualDiscount:5000}));assert.throws(()=>quoteCart([a,a]));assert.throws(()=>quoteCart([{...a,status:'Sold'}]));assert.throws(()=>quoteCart([{...a,hpp:125000}]));assert.throws(()=>quoteCart([{...a,price:119000}]));assert.equal(quoteCart([a,b]).total,240000);assert.equal(previewMigration([{...a,status:'Reserved'},{...b,status:'Sold'}]).length,1);assert.equal(previewMigration([{...a,status:'Reserved'}])[0].needsReview,true);
+console.log('PASS: opening totals, bundle arithmetic, eligibility, non-stacking, invalid cart, migration review');

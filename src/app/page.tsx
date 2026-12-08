@@ -1,103 +1,94 @@
-import Image from "next/image";
+'use client';
 
-export default function Home() {
-  return (
-    <div className="font-sans grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20">
-      <main className="flex flex-col gap-[32px] row-start-2 items-center sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
-        />
-        <ol className="font-mono list-inside list-decimal text-sm/6 text-center sm:text-left">
-          <li className="mb-2 tracking-[-.01em]">
-            Get started by editing{" "}
-            <code className="bg-black/[.05] dark:bg-white/[.06] font-mono font-semibold px-1 py-0.5 rounded">
-              src/app/page.tsx
-            </code>
-            .
-          </li>
-          <li className="tracking-[-.01em]">
-            Save and see your changes instantly.
-          </li>
-        </ol>
+import React from 'react';
+import { AppShell, NAV_ITEMS } from '@/components/AppShell';
+import { CalculatorModule } from '@/components/modules/CalculatorModule';
+import { CustomersModule } from '@/components/modules/CustomersModule';
+import { DashboardModule } from '@/components/modules/DashboardModule';
+import { FinanceModule } from '@/components/modules/FinanceModule';
+import { InventoryModule } from '@/components/modules/InventoryModule';
+import { OrdersModule } from '@/components/modules/OrdersModule';
+import { PlaybookModule } from '@/components/modules/PlaybookModule';
+import { PosModule } from '@/components/modules/PosModule';
+import { ReportsModule } from '@/components/modules/ReportsModule';
+import { SettingsModule } from '@/components/modules/SettingsModule';
+import { WebsiteCatalogModule } from '@/components/modules/WebsiteCatalogModule';
+import { SourcingModule } from '@/components/modules/SourcingModule';
+import { TrafficModule } from '@/components/modules/TrafficModule';
+import { VouchersModule } from '@/components/modules/VouchersModule';
+import { StoreProvider, useStore } from '@/lib/store';
 
-        <div className="flex gap-4 items-center flex-col sm:flex-row">
-          <a
-            className="rounded-full border border-solid border-transparent transition-colors flex items-center justify-center bg-foreground text-background gap-2 hover:bg-[#383838] dark:hover:bg-[#ccc] font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 sm:w-auto"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
-            />
-            Deploy now
-          </a>
-          <a
-            className="rounded-full border border-solid border-black/[.08] dark:border-white/[.145] transition-colors flex items-center justify-center hover:bg-[#f2f2f2] dark:hover:bg-[#1a1a1a] hover:border-transparent font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 w-full sm:w-auto md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Read our docs
-          </a>
+function ModuleRouter() {
+  const { activeModule, hydrated, can, setActiveModule } = useStore();
+
+  if (!hydrated) {
+    return (
+      <div className="space-y-4">
+        <div className="h-8 w-56 animate-pulse rounded-xl bg-[#EAE0CE]" />
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-4">
+          {[1, 2, 3, 4].map((i) => (
+            <div key={i} className="h-28 animate-pulse rounded-2xl bg-[#EAE0CE]" />
+          ))}
         </div>
-      </main>
-      <footer className="row-start-3 flex gap-[24px] flex-wrap items-center justify-center">
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
+      </div>
+    );
+  }
+
+  const navItem = NAV_ITEMS.find((n) => n.id === activeModule);
+  if (navItem?.requiredPermission && !can(navItem.requiredPermission)) {
+    return (
+      <div className="rounded-2xl border border-[#B43C2F]/30 bg-[#FBECE9] p-6 text-center text-sm text-[#B43C2F]">
+        <div className="font-serif text-xl">Akses Ditolak</div>
+        <p className="mt-1">Peran aktif tidak memiliki izin untuk membuka modul {navItem.label}.</p>
+        <button
+          type="button"
+          onClick={() => setActiveModule('dashboard')}
+          className="mt-4 min-h-[44px] rounded-xl bg-[#293E35] px-4 py-2 font-semibold text-[#F3EBDD]"
         >
-          <Image
-            aria-hidden
-            src="/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
-          />
-          Learn
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          Examples
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to nextjs.org →
-        </a>
-      </footer>
-    </div>
+          Kembali ke Beranda
+        </button>
+      </div>
+    );
+  }
+
+  switch (activeModule) {
+    case 'dashboard':
+      return <DashboardModule />;
+    case 'pos':
+      return <PosModule />;
+    case 'inventory':
+      return <InventoryModule />;
+    case 'orders':
+      return <OrdersModule />;
+    case 'finance':
+      return <FinanceModule />;
+    case 'traffic':
+      return <TrafficModule />;
+    case 'suppliers':
+      return <SourcingModule />;
+    case 'customers':
+      return <CustomersModule />;
+    case 'vouchers':
+      return <VouchersModule />;
+    case 'calculator':
+      return <CalculatorModule />;
+    case 'reports':
+      return <ReportsModule />;
+    case 'website':
+      return <WebsiteCatalogModule />;
+    case 'playbook':
+      return <PlaybookModule />;
+    case 'settings':
+      return <SettingsModule />;
+  }
+}
+
+export default function HomePage() {
+  return (
+    <StoreProvider>
+      <AppShell>
+        <ModuleRouter />
+      </AppShell>
+    </StoreProvider>
   );
 }

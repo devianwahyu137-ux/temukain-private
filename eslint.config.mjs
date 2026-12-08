@@ -18,6 +18,9 @@ const eslintConfig = [
       "out/**",
       "build/**",
       "next-env.d.ts",
+      "test-core.cjs",
+      "temu-kain-site/**",
+      "handoff/**",
     ],
   },
 ];

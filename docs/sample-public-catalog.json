@@ -1,0 +1,52 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-12-08T13:00:00.000Z",
+  "availabilityNotice": "Ketersediaan stok diperbarui berkala; konfirmasi ketersediaan melalui WhatsApp atau Instagram DM.",
+  "publicProfile": {
+    "name": "Temu Kain",
+    "tagline": "Dari kain menjadi cerita.",
+    "salesTagline": "Pilih kainnya, kami jahitkan.",
+    "address": "Wukirsari, Baleharjo, Wonosari, Gunungkidul, DI Yogyakarta",
+    "whatsappUrl": null,
+    "instagramHandle": null,
+    "facebookUrl": null,
+    "tiktokUrl": null,
+    "mapsUrl": null,
+    "websiteUrl": null
+  },
+  "upcomingEvent": {
+    "title": "Launching Temu Kain — CFD Wonosari",
+    "dateText": "Minggu, 13 Desember 2026",
+    "timeText": "06.00 – 10.00 WIB",
+    "endAtIso": "2026-12-13T10:00:00+07:00",
+    "location": "Alun-Alun Wonosari, Gunungkidul"
+  },
+  "products": [
+    {
+      "publicId": "SAMPLE-001",
+      "name": "Kain Batik Contoh Sogan",
+      "category": "Batik Pilihan",
+      "motif": "Parang Sogan",
+      "color": "Cokelat Sogan",
+      "material": "Katun Primisima",
+      "size": "210 x 110 cm",
+      "priceIdr": 120000,
+      "availability": "Tersedia",
+      "bundleEligible": true,
+      "image": null
+    },
+    {
+      "publicId": "SAMPLE-002",
+      "name": "Kain Tenun Contoh Lapis",
+      "category": "Tenun & Etnik",
+      "motif": "Garis Klasik",
+      "color": "Hijau Tua",
+      "material": "Katun Tenun",
+      "size": "200 x 105 cm",
+      "priceIdr": 80000,
+      "availability": "Tersedia",
+      "bundleEligible": false,
+      "image": null
+    }
+  ]
+}
